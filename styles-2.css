@@ -1,0 +1,156 @@
+/*
+  LESSON 1: CSS
+  A CSS rule is:   selector { property: value; }
+  - "body" selects the <body> tag
+  - ".card" selects every element with class="card"
+  - "#promo" selects the one element with id="promo"
+*/
+
+/* ---------- 1. Variables: change a color here and it changes everywhere ---------- */
+:root {
+  --navy: #1f2a3a;
+  --teal: #149ca0;      /* the accent color from the current site */
+  --light: #f4f7f8;
+  --text: #2b2b2b;
+  --white: #ffffff;
+  --radius: 8px;
+  --max-width: 1100px;
+}
+
+/* ---------- 2. Resets and base styles ---------- */
+/* box-sizing makes width include padding and border, which is much easier to reason about. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }   /* images never overflow their box */
+a { color: var(--teal); }
+h1, h2, h3 { line-height: 1.2; color: var(--navy); }
+
+/* .container centers content and stops it getting too wide on big screens */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;           /* auto left/right margins = centered */
+  padding: 0 20px;
+}
+.narrow { max-width: 720px; }
+
+/* ---------- 3. Header ---------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 3px solid var(--teal);
+  position: sticky;   /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;        /* sits above everything else */
+}
+
+/* FLEXBOX: lays children out in a row. One of the most useful CSS tools. */
+.header-inner {
+  display: flex;
+  align-items: center;             /* vertical centering */
+  justify-content: space-between;  /* logo left, nav right */
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { height: 48px; width: auto; }
+.logo-mark {
+  width: 44px; height: 44px;
+  border: 2px solid var(--navy);
+  border-radius: 50%;              /* 50% radius = circle */
+  display: grid; place-items: center;
+  font-family: Georgia, serif; font-weight: bold; color: var(--navy);
+}
+.logo-text { font-weight: 700; color: var(--navy); font-size: 1.1rem; }
+
+.main-nav { display: flex; gap: 24px; align-items: center; }
+.main-nav a { color: var(--navy); text-decoration: none; font-weight: 500; }
+.main-nav a:hover { color: var(--teal); }   /* :hover = when the mouse is over it */
+.nav-phone { font-weight: 700 !important; color: var(--teal) !important; }
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  /* A dark overlay on top of a photo so white text stays readable.
+     Swap the URL for your dad's best photo, e.g. url("images/hero.jpg") */
+  background:
+    linear-gradient(rgba(20, 30, 45, 0.65), rgba(20, 30, 45, 0.65)),
+    linear-gradient(135deg, #2c4a5a, #149ca0);  /* swap for: url("images/hero.jpg") center / cover */
+  color: var(--white);
+  padding: 120px 0;
+}
+.hero h1 { color: var(--white); font-size: clamp(2rem, 5vw, 3.5rem); max-width: 750px; margin: 0 0 16px; }
+/* clamp(min, preferred, max) makes text scale with screen width */
+.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-weight: 600; color: #9fe3e5; margin: 0 0 8px; }
+.hero-sub { font-size: 1.2rem; max-width: 600px; margin: 0 0 32px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- 5. Buttons (reused all over the site) ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.15s;   /* smooth hover animation */
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--teal); color: var(--white); }
+.btn-primary:hover { background: #0f7f83; }
+.btn-outline { border: 2px solid var(--white); color: var(--white); }
+
+/* ---------- 6. Promo banner ---------- */
+.promo { background: var(--navy); color: var(--white); text-align: center; padding: 14px 0; }
+.promo p { margin: 0; }
+
+/* ---------- 7. Sections ---------- */
+.section { padding: 80px 0; }
+.section-alt { background: var(--light); }
+.section h2 { text-align: center; font-size: 2rem; margin-top: 0; }
+
+/* CSS GRID: the other big layout tool. This makes as many 240px+ columns as fit,
+   so it's 4 across on desktop and 1 across on a phone, with no extra code. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid #e3e8ea;
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.card h3 { margin-top: 0; }
+
+/* ---------- 8. Gallery ---------- */
+.gallery-title { margin: 40px 0 16px; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.gallery figure { margin: 0; background: var(--white); border-radius: var(--radius); overflow: hidden; }
+.gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }  /* crops photos to the same shape */
+.gallery figcaption { padding: 10px 14px; font-weight: 500; }
+
+/* ---------- 9. Call to action + footer ---------- */
+.cta { background: var(--teal); color: var(--white); text-align: center; padding: 70px 0; }
+.cta h2 { color: var(--white); margin-top: 0; }
+.cta .btn-primary { background: var(--navy); }
+
+.site-footer { background: var(--navy); color: #c9d1d9; text-align: center; padding: 30px 0; font-size: 0.9rem; }
+.site-footer a { color: var(--white); }
+
+/* ---------- 10. Responsive: rules that apply only on small screens ---------- */
+@media (max-width: 720px) {
+  .header-inner { flex-direction: column; gap: 10px; }
+  .main-nav { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .hero { padding: 80px 0; }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  LESSON 1: The home page.
+  Every web page is a tree of "elements". Each element is written as
+  <tag>content</tag>. The browser reads this file top to bottom and builds the page.
+-->
+<html lang="en">
+<head>
+  <!-- <head> holds info ABOUT the page. Nothing here shows up on screen. -->
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit phone screens instead of looking zoomed out. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Vision Glass | Windows, Shower Doors & Storefront Glass</title>
+  <meta name="description" content="New Vision Glass installs and repairs residential and commercial glass: window replacements, shower doors, storefronts, and mirrors. Call (720) 532-7793.">
+  <!-- Link to our stylesheet. HTML says WHAT things are, CSS says how they LOOK. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- ===== HEADER: logo, menu, phone. Shown at the top of every page. ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <!-- When you have the logo file, put it in /images and swap this span for:
+             <img src="images/logo.png" alt="New Vision Glass logo"> -->
+        <span class="logo-mark">NV</span>
+        <span class="logo-text">New Vision Glass</span>
+      </a>
+
+      <!-- <nav> marks a group of navigation links. "#services" jumps to id="services" below. -->
+      <nav class="main-nav">
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#about">About</a>
+        <a href="tel:+17205327793" class="nav-phone">(720) 532-7793</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main> holds the page's unique content. -->
+  <main>
+
+    <!-- ===== HERO: the big first impression ===== -->
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Residential &amp; Commercial Glass</p>
+        <h1>Clear work. Clean installs. Glass done right.</h1>
+        <p class="hero-sub">Window replacements, shower doors, storefront glass, mirrors and more.</p>
+        <div class="hero-buttons">
+          <!-- quote.html gets built in Step 2. -->
+          <a href="quote.html" class="btn btn-primary">Get a Free Estimate</a>
+          <a href="tel:+17205327793" class="btn btn-outline">Call (720) 532-7793</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROMOTION BANNER (Step 3 will fill this from a data file) ===== -->
+    <section class="promo" id="promo">
+      <div class="container">
+        <p><strong>Winter Deal:</strong> Ask about our seasonal discount on window replacements.</p>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES: a grid of "cards" ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2>What We Do</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Window Replacement</h3>
+            <p>Energy-efficient windows that seal tight and look sharp.</p>
+          </article>
+          <article class="card">
+            <h3>Shower Doors</h3>
+            <p>Frameless and framed shower enclosures, measured and fitted.</p>
+          </article>
+          <article class="card">
+            <h3>Storefront Glass</h3>
+            <p>Commercial entrances, display windows and emergency board-up repair.</p>
+          </article>
+          <article class="card">
+            <h3>Mirrors &amp; Custom Glass</h3>
+            <p>Wall mirrors, gym mirrors, table tops and glass cut to size.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY: residential and commercial projects ===== -->
+    <section class="section section-alt" id="work">
+      <div class="container">
+        <h2>Our Work</h2>
+
+        <h3 class="gallery-title">Residential</h3>
+        <div class="gallery">
+          <!-- To add a photo: put the file in /images, then copy one <figure> and change src and alt.
+               "alt" describes the image for screen readers and Google. -->
+          <figure><img src="images/placeholder.svg" alt="Residential window installation"><figcaption>Window replacement</figcaption></figure>
+          <figure><img src="images/placeholder.svg" alt="Frameless shower door"><figcaption>Frameless shower door</figcaption></figure>
+          <figure><img src="images/placeholder.svg" alt="Custom bathroom mirror"><figcaption>Custom mirror</figcaption></figure>
+        </div>
+
+        <h3 class="gallery-title">Commercial</h3>
+        <div class="gallery">
+          <figure><img src="images/placeholder.svg" alt="Commercial storefront glass"><figcaption>Storefront install</figcaption></figure>
+          <figure><img src="images/placeholder.svg" alt="Office glass partition"><figcaption>Office glass</figcaption></figure>
+          <figure><img src="images/placeholder.svg" alt="Commercial entry doors"><figcaption>Entry doors</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container narrow">
+        <h2>About New Vision Glass</h2>
+        <p>Replace this with your dad's story: how long he's been installing glass, the areas he serves, and what makes the team different.</p>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="cta">
+      <div class="container">
+        <h2>Got broken or outdated glass?</h2>
+        <p>Send us photos and pick a date. We'll come out, look at it in person, and give you an estimate.</p>
+        <a href="quote.html" class="btn btn-primary">Request an Estimate</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>New Vision Glass &middot; <a href="tel:+17205327793">(720) 532-7793</a></p>
+      <!-- &copy; is an "HTML entity": a code for a special character (©). -->
+      <p>&copy; 2026 New Vision Glass. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
